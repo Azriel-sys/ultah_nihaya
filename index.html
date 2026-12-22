@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun, Nihaya! 🎂 — 22 Desember</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #ff6b9d;
+    --rose: #ff8fab;
+    --gold: #ffd166;
+    --deep: #2b1b3d;
+    --cream: #fff7f0;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at 20% 20%, #3a1c4f 0%, #1a0f2b 45%, #0d0718 100%);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute; background: #fff; border-radius: 50%;
+    opacity: .6; animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: .9; transform: scale(1.2); }
+  }
+
+  .balloon {
+    position: fixed; bottom: -160px; width: 60px; height: 75px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: .55; animation: floatUp linear infinite;
+    z-index: 1; pointer-events: none;
+  }
+  .balloon::after {
+    content: ''; position: absolute; bottom: -40px; left: 50%;
+    width: 1.5px; height: 40px; background: rgba(255,255,255,.35);
+    transform: translateX(-50%);
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+    50%  { transform: translateY(-55vh) translateX(30px) rotate(6deg); }
+    100% { transform: translateY(-120vh) translateX(-20px) rotate(-6deg); }
+  }
+
+  .wrap {
+    position: relative; z-index: 5; max-width: 820px;
+    margin: 0 auto; padding: 70px 22px 90px; text-align: center;
+  }
+
+  /* ===== Tanggal ultah ===== */
+  .date-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 24px; border-radius: 100px;
+    font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    font-weight: 500; color: #2b1b3d;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    box-shadow: 0 10px 28px -8px rgba(255, 209, 102, .7);
+    margin-bottom: 22px;
+    animation: fadeDown .9s ease both, glowPill 2.6s ease-in-out infinite 1s;
+  }
+  @keyframes glowPill {
+    0%, 100% { box-shadow: 0 10px 28px -8px rgba(255, 209, 102, .6); }
+    50% { box-shadow: 0 14px 36px -6px rgba(255, 107, 157, .85); }
+  }
+
+  .badge {
+    display: inline-block; padding: 8px 22px;
+    border: 1px solid rgba(255, 209, 102, .5); border-radius: 100px;
+    font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--gold); background: rgba(255, 209, 102, .08);
+    margin-bottom: 28px; animation: fadeDown .9s ease both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 9vw, 5rem); line-height: 1.05; font-weight: 800;
+    background: linear-gradient(120deg, #fff 10%, var(--rose) 45%, var(--gold) 90%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeDown 1s .1s ease both;
+  }
+
+  .name { display: block; font-style: italic; font-size: 1.15em; letter-spacing: .01em; }
+
+  .divider {
+    width: 90px; height: 2px; margin: 30px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: grow 1.2s .3s ease both;
+  }
+
+  .subtitle {
+    font-size: 1.02rem; font-weight: 300; color: rgba(255, 247, 240, .8);
+    max-width: 520px; margin: 0 auto; line-height: 1.75;
+    animation: fadeUp 1s .4s ease both;
+  }
+
+  .card {
+    margin-top: 44px; padding: 38px 30px; border-radius: 24px;
+    background: rgba(255, 255, 255, .055);
+    border: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7);
+    animation: fadeUp 1s .55s ease both;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    font-weight: 600; color: var(--gold); margin-bottom: 16px;
+  }
+
+  .card p {
+    font-size: .98rem; font-weight: 300; line-height: 1.9;
+    color: rgba(255, 247, 240, .88);
+  }
+
+  .signature {
+    margin-top: 22px; font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.05rem; color: var(--rose);
+  }
+
+  .btn {
+    margin-top: 36px; display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 38px; border: none; border-radius: 100px;
+    font-family: 'Poppins', sans-serif; font-size: .95rem; font-weight: 600;
+    letter-spacing: .04em; color: #2b1b3d;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    cursor: pointer;
+    box-shadow: 0 12px 30px -8px rgba(255, 107, 157, .6);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: fadeUp 1s .7s ease both;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 40px -8px rgba(255, 107, 157, .8); }
+  .btn:active { transform: scale(.97); }
+
+  .cake {
+    font-size: 3.4rem; margin-top: 50px; display: inline-block;
+    animation: bob 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 24px rgba(255, 209, 102, .35));
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  .confetti {
+    position: fixed; top: -12px; width: 9px; height: 14px;
+    z-index: 9; pointer-events: none; animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  .heart-fall {
+    position: fixed; top: -40px; z-index: 9; pointer-events: none;
+    font-size: 22px; animation: heartDrop linear forwards;
+  }
+  @keyframes heartDrop {
+    0%   { transform: translateY(0) rotate(0deg) scale(.8); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(13, 7, 24, .82);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px; opacity: 0; transition: opacity .4s ease;
+  }
+  .modal-overlay.show { display: flex; opacity: 1; }
+
+  .modal {
+    position: relative; width: 100%; max-width: 430px;
+    background: linear-gradient(160deg, rgba(58, 28, 79, .96), rgba(26, 15, 43, .98));
+    border: 1px solid rgba(255, 209, 102, .35);
+    border-radius: 28px; padding: 34px 28px 30px;
+    text-align: center;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9),
+                0 0 60px -10px rgba(255, 107, 157, .35);
+    transform: translateY(30px) scale(.94);
+    transition: transform .45s cubic-bezier(.2, .9, .3, 1.3);
+  }
+  .modal-overlay.show .modal { transform: translateY(0) scale(1); }
+
+  .photo-frame {
+    position: relative; width: 150px; height: 150px;
+    margin: 0 auto 20px; border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--gold), var(--pink), #a78bfa);
+    box-shadow: 0 0 40px -6px rgba(255, 107, 157, .7);
+    animation: pulseFrame 2.6s ease-in-out infinite;
+  }
+  @keyframes pulseFrame {
+    0%, 100% { box-shadow: 0 0 34px -6px rgba(255, 107, 157, .6); }
+    50% { box-shadow: 0 0 52px -4px rgba(255, 209, 102, .85); }
+  }
+  .photo-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%; display: block;
+    background: #2b1b3d;
+  }
+
+  /* Tanggal di dalam modal */
+  .modal-date {
+    display: inline-block; margin-bottom: 12px;
+    font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold); opacity: .9;
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem; font-weight: 700; line-height: 1.25;
+    background: linear-gradient(120deg, #fff, var(--rose) 60%, var(--gold));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+  }
+
+  .modal p {
+    font-size: .9rem; font-weight: 300; line-height: 1.85;
+    color: rgba(255, 247, 240, .85);
+    margin-bottom: 6px;
+  }
+
+  .modal .highlight {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; color: var(--gold);
+    font-size: 1.02rem; margin: 14px 0 22px;
+  }
+
+  .choices {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; margin-top: 8px;
+  }
+
+  .choice-btn {
+    flex: 1 1 130px; min-width: 130px;
+    padding: 14px 20px; border: none; border-radius: 100px;
+    font-family: 'Poppins', sans-serif; font-size: .9rem;
+    font-weight: 600; cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease, opacity .22s ease;
+  }
+  .choice-btn:hover { transform: translateY(-2px) scale(1.04); }
+  .choice-btn:active { transform: scale(.96); }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    color: #2b1b3d;
+    box-shadow: 0 10px 26px -8px rgba(255, 107, 157, .7);
+  }
+  .btn-no {
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: rgba(255, 247, 240, .8);
+  }
+
+  .answer {
+    margin-top: 18px; font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.1rem; color: var(--rose);
+    line-height: 1.6; animation: fadeUp .8s ease both;
+  }
+
+  .hearts {
+    margin-top: 14px; font-size: 1.8rem; letter-spacing: 6px;
+    animation: bob 1.8s ease-in-out infinite;
+  }
+
+  .wa-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 18px; padding: 14px 30px; border: none;
+    border-radius: 100px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-size: .92rem; font-weight: 600;
+    color: #fff; background: linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 12px 28px -8px rgba(37, 211, 102, .7);
+    text-decoration: none;
+    transition: transform .22s ease, box-shadow .22s ease;
+    animation: fadeUp .9s .2s ease both;
+  }
+  .wa-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 16px 36px -8px rgba(37, 211, 102, .9);
+  }
+  .wa-btn:active { transform: scale(.97); }
+
+  .wa-note {
+    margin-top: 12px; font-size: .78rem;
+    color: rgba(255, 247, 240, .55);
+    line-height: 1.6;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes grow {
+    from { width: 0; opacity: 0; }
+    to   { width: 90px; opacity: 1; }
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 50px 18px 70px; }
+    .card { padding: 28px 20px; }
+    .btn { padding: 14px 30px; font-size: .9rem; }
+    .modal { padding: 28px 20px 24px; }
+    .photo-frame { width: 130px; height: 130px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<main class="wrap">
+
+  <!-- Penanda tanggal ultah -->
+  <div class="date-pill" id="datePill">
+    🎈 22 Desember 🎈
+  </div>
+
+  <div class="badge">✦ Hari Istimewa ✦</div>
+
+  <h1>
+    Selamat Ulang Tahun
+    <span class="name">Nihaya</span>
+  </h1>
+
+  <div class="divider"></div>
+
+  <p class="subtitle">
+    Semoga hari ini menjadi awal dari tahun yang penuh cahaya,
+    tawa, dan mimpi yang satu per satu menjadi nyata.
+  </p>
+
+  <section class="card">
+    <h2>Untuk Nihaya</h2>
+    <p>
+      Terima kasih sudah menjadi pribadi yang hangat dan tulus.
+      Semoga setiap langkahmu dimudahkan, setiap doamu diijabah,
+      dan setiap harimu dipenuhi hal-hal baik yang tak terduga.
+      Tetap bersinar, tetap rendah hati, dan jangan pernah berhenti
+      menjadi dirimu sendiri.
+    </p>
+    <p class="signature">— Dengan penuh sayang</p>
+  </section>
+
+  <button class="btn" id="wishBtn">🎉 Tiup Lilin &amp; Buat Harapan</button>
+
+  <div class="cake" id="cake">🎂</div>
+
+</main>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+
+    <div class="photo-frame">
+      <img id="nihayaPhoto" src="img/nihaya.jpg" alt="Foto Nihaya"
+           onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22><rect width=%22150%22 height=%22150%22 fill=%22%232b1b3d%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2214%22 fill=%22%23ff8fab%22 text-anchor=%22middle%22 dy=%22.35em%22>FOTO NIHAYA</text></svg>'">
+    </div>
+
+    <div class="modal-date">✦ 22 Desember ✦</div>
+
+    <h3>Nihaya… sebelum lilin ini padam</h3>
+
+    <p>
+      Ada satu harapan yang sejak lama kusimpan diam-diam,
+      dan malam ini akhirnya aku memberanikan diri untuk mengucapkannya.
+    </p>
+
+    <p class="highlight">“Mau nggak, jadi pacar aku?”</p>
+
+    <div class="choices" id="choices">
+      <button class="choice-btn btn-yes" id="yesBtn">💖 Mau</button>
+      <button class="choice-btn btn-no" id="noBtn">🙈 Belum</button>
+    </div>
+
+    <div id="answerBox"></div>
+
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   PENGATURAN NOMOR WHATSAPP
+   Nomor kamu: 087876080381
+   Format internasional: 6287876080381
+   ========================================================= */
+const WA_NUMBER = "6287876080381";
+
+/* =========================================================
+   PENGATURAN TANGGAL ULANG TAHUN
+   Nihaya ultah: 22 Desember
+   ========================================================= */
+const BIRTH_MONTH = 11; // 0 = Januari, 11 = Desember
+const BIRTH_DAY = 22;
+
+/* Cek apakah hari ini tanggal 22 Desember */
+function isBirthdayToday() {
+  const now = new Date();
+  return now.getMonth() === BIRTH_MONTH && now.getDate() === BIRTH_DAY;
+}
+
+/* Atur label tanggal di atas judul */
+(function initDatePill() {
+  const pill = document.getElementById('datePill');
+  if (isBirthdayToday()) {
+    pill.textContent = '🎉 Hari Ini • 22 Desember • Selamat Ultah! 🎉';
+  } else {
+    pill.textContent = '🎈 22 Desember 🎈';
+  }
+})();
+
+/* Pesan WhatsApp */
+function buildWaMessage() {
+  return (
+    "Hai! Aku Nihaya 🎂✨\n\n" +
+    "Hari ini tanggal 22 Desember — hari ulang tahunku.\n" +
+    "Lilinnya sudah aku tiup, dan harapannya sudah aku ucapkan…\n\n" +
+    "Dan jawabanku untuk pertanyaanmu:\n" +
+    "💖 *MAU jadi pacar kamu!* 💖\n\n" +
+    "Terima kasih sudah berani bertanya. Semoga tahun ini jadi tahun terbaik kita. 🤍"
+  );
+}
+
+/* ---------- Bintang latar ---------- */
+const starsBox = document.getElementById('stars');
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.4 + 1;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+  s.style.animationDuration = (2.2 + Math.random() * 3).toFixed(2) + 's';
+  starsBox.appendChild(s);
+}
+
+/* ---------- Balon terbang ---------- */
+const balloonColors = ['#ff6b9d', '#ffd166', '#a78bfa', '#5eead4', '#ff8fab', '#f472b6'];
+for (let i = 0; i < 7; i++) {
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  const c = balloonColors[i % balloonColors.length];
+  b.style.background = `radial-gradient(circle at 32% 28%, #ffffffaa, ${c} 62%)`;
+  b.style.left = (6 + Math.random() * 88) + '%';
+  b.style.animationDuration = (13 + Math.random() * 12).toFixed(1) + 's';
+  b.style.animationDelay = (Math.random() * 12).toFixed(1) + 's';
+  const scale = 0.65 + Math.random() * 0.7;
+  b.style.transform = `scale(${scale})`;
+  document.body.appendChild(b);
+}
+
+/* ---------- Konfeti ---------- */
+const confettiColors = ['#ff6b9d', '#ffd166', '#a78bfa', '#5eead4', '#ffffff', '#ff8fab'];
+
+function shootConfetti(amount = 90) {
+  for (let i = 0; i < amount; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    const dur = 2.2 + Math.random() * 2.4;
+    c.style.animationDuration = dur.toFixed(2) + 's';
+    c.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), (dur + 1) * 1000);
+  }
+}
+
+/* ---------- Hati berjatuhan ---------- */
+const heartEmojis = ['💖', '💗', '💘', '💝', '💕', '❤️', '💛'];
+
+function fallHearts(amount = 40) {
+  for (let i = 0; i < amount; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-fall';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (16 + Math.random() * 20) + 'px';
+    const dur = 3 + Math.random() * 3;
+    h.style.animationDuration = dur.toFixed(2) + 's';
+    h.style.animationDelay = (Math.random() * 1.5).toFixed(2) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), (dur + 2) * 1000);
+  }
+}
+
+/* ---------- Buka modal saat tiup lilin ---------- */
+const btn = document.getElementById('wishBtn');
+const cake = document.getElementById('cake');
+const modalOverlay = document.getElementById('modalOverlay');
+let opened = false;
+
+btn.addEventListener('click', () => {
+  shootConfetti(110);
+  cake.textContent = '🍰';
+  cake.style.transform = 'scale(1.25)';
+  setTimeout(() => { cake.style.transform = ''; }, 300);
+
+  if (!opened) {
+    opened = true;
+    btn.textContent = '✨ Lilin sudah ditiup ✨';
+    btn.style.pointerEvents = 'none';
+    btn.style.opacity = '.8';
+    setTimeout(() => modalOverlay.classList.add('show'), 450);
+  }
+});
+
+/* ---------- Tombol MAU ---------- */
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const choices = document.getElementById('choices');
+const answerBox = document.getElementById('answerBox');
+
+yesBtn.addEventListener('click', () => {
+  choices.style.display = 'none';
+  shootConfetti(160);
+  setTimeout(() => shootConfetti(120), 400);
+  fallHearts(45);
+
+  const waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildWaMessage())}`;
+
+  answerBox.innerHTML = `
+    <p class="answer">
+      Terima kasih sudah mengiyakan, Nihaya.<br>
+      Semoga tahun ini jadi tahun terbaik kita. 💗
+    </p>
+    <div class="hearts">💖 💛 💖</div>
+
+    <a class="wa-btn" id="waBtn" href="${waLink}" target="_blank" rel="noopener">
+      💬 Kirim Jawaban via WhatsApp
+    </a>
+    <p class="wa-note">
+      Tekan tombol di atas, lalu tekan <b>Kirim</b> di WhatsApp
+      supaya jawabanmu sampai ke aku. 🤍
+    </p>
+  `;
+
+  setTimeout(() => {
+    window.open(waLink, '_blank');
+  }, 1400);
+});
+
+/* ---------- Tombol BELUM (menghindar lucu) ---------- */
+let noClicks = 0;
+const noTexts = ['🙈 Belum', '😳 Nanti dulu', '🥺 Yakin?', '😅 Coba lagi', '😭 Jangan deh'];
+
+noBtn.addEventListener('click', () => {
+  noClicks++;
+  noBtn.textContent = noTexts[Math.min(noClicks, noTexts.length - 1)];
+
+  const scale = Math.max(0.55, 1 - noClicks * 0.12);
+  noBtn.style.transform = `scale(${scale}) rotate(${(Math.random() * 10 - 5).toFixed(1)}deg)`;
+  noBtn.style.opacity = Math.max(0.45, 1 - noClicks * 0.1);
+
+  if (noClicks >= 5) {
+    noBtn.style.display = 'none';
+    yesBtn.style.flex = '1 1 100%';
+    yesBtn.textContent = '💖 Ya, Mau!';
+  }
+});
+
+/* ---------- Tutup modal dengan klik luar ---------- */
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) modalOverlay.classList.remove('show');
+});
+
+/* ---------- Konfeti sambutan ---------- */
+window.addEventListener('load', () => {
+  setTimeout(() => shootConfetti(45), 700);
+});
+</script>
+
+</body>
+</html>
